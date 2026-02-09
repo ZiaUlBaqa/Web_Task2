@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Archery Game</title>
+  <style>
+    #box {
+      width: 500px;
+      height: 300px;
+      border: 2px solid black;
+      position: relative;
+      margin: auto;
+    }
+
+    #target {
+      width: 50px;
+      height: 50px;
+      background-color: red;
+      border-radius: 50%;
+      position: absolute;
+    }
+
+    #arrow {
+      width: 5px;
+      height: 30px;
+      background-color: black;
+      position: absolute;
+      left: 250px;
+      bottom: 0;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h3>Score: <span id="score">0</span></h3>
+<h3>Time: <span id="time">30</span></h3>
+
+<div id="box">
+  <div id="target"></div>
+  <div id="arrow"></div>
+</div>
+
+<button onclick="restart()">Restart</button>
+
+<script>
+  var score = 0;
+  var time = 30;
+  var gameOver = false;
+
+  var target = document.getElementById("target");
+  var arrow = document.getElementById("arrow");
+  var scoreText = document.getElementById("score");
+  var timeText = document.getElementById("time");
+
+  function moveTarget() {
+    var x = Math.random() * 450;
+    var y = Math.random() * 250;
+    target.style.left = x + "px";
+    target.style.top = y + "px";
+  }
+
+  setInterval(moveTarget, 1000);
+
+  document.onclick = function () {
+    if (gameOver) return;
+
+    arrow.style.display = "block";
+    arrow.style.bottom = "0px";
+
+    var arrowMove = setInterval(function () {
+      arrow.style.bottom =
+        parseInt(arrow.style.bottom) + 10 + "px";
+
+      var a = arrow.getBoundingClientRect();
+      var t = target.getBoundingClientRect();
+
+      if (
+        a.left < t.right &&
+        a.right > t.left &&
+        a.top < t.bottom &&
+        a.bottom > t.top
+      ) {
+        score++;
+        scoreText.innerHTML = score;
+        arrow.style.display = "none";
+        clearInterval(arrowMove);
+      }
+
+      if (parseInt(arrow.style.bottom) > 300) {
+        arrow.style.display = "none";
+        clearInterval(arrowMove);
+      }
+    }, 20);
+  };
+
+  var timer = setInterval(function () {
+    time--;
+    timeText.innerHTML = time;
+
+    if (time == 0) {
+      gameOver = true;
+      alert("Game Over! Score: " + score);
+      clearInterval(timer);
+    }
+  }, 1000);
+
+  function restart() {
+    score = 0;
+    time = 30;
+    gameOver = false;
+    scoreText.innerHTML = score;
+    timeText.innerHTML = time;
+  }
+</script>
+
+</body>
+</html>

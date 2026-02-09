@@ -1,0 +1,31 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+#gameArea {
+  width: 500px;
+  height: 300px;
+  border: 2px solid black;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+#target {
+  width: 50px;
+  height: 50px;
+  background: red;
+  border-radius: 50%;
+  position: absolute;
+}
+
+#arrow {
+  width: 5px;
+  height: 30px;
+  background: black;
+  position: absolute;
+  bottom: 0;
+  left: 250px;
+  display: none;
+}
